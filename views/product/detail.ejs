@@ -1,0 +1,68 @@
+<%- include('../layout/head', { title: title }) %>
+
+<body>
+    <%- include('../layout/navbar') %>
+
+    <div class="flex">
+        <%- include('../layout/sidebar') %>
+
+        <main class="flex-1 md:ml-64 p-8 bg-slate-50 min-h-screen">
+            <div class="max-w-2xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h1 class="text-3xl font-bold text-slate-800">Product Details</h1>
+                        <p class="text-slate-500 mt-1">Viewing details for product #<%= product.id %></p>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="/product" class="px-4 py-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors font-medium">
+                            Back
+                        </a>
+                        <a href="/product/<%= product.id %>/edit" class="px-4 py-2 bg-amber-500 text-white rounded-lg hover:bg-amber-600 transition-colors font-medium shadow-sm">
+                             Edit
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-8">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h2 class="text-2xl font-bold text-slate-900 mb-2"><%= product.name %></h2>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-indigo-100 text-indigo-800">
+                                    <%= product.category ? product.category.name : 'Uncategorized' %>
+                                </span>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-slate-500 mb-1">Price</p>
+                                <p class="text-3xl font-bold text-slate-900"><%= new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(product.price) %></p>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-8 border-t border-slate-100 grid grid-cols-2 gap-6">
+                            <div>
+                                <p class="text-sm text-slate-500 mb-1">Description</p>
+                                <p class="font-medium text-slate-900"><%= product.description || 'No description available.' %></p>
+                            </div>
+                             <div>
+                                <p class="text-sm text-slate-500 mb-1">Created By</p>
+                                <p class="font-medium text-slate-900"><%= product.author ? (product.author.fullName || product.author.username) : 'System' %></p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500 mb-1">Added On</p>
+                                <p class="font-medium text-slate-900"><%= product.createdAt ? new Date(product.createdAt).toLocaleDateString() : 'N/A' %></p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500 mb-1">Stock Status</p>
+                                <div class="flex items-center gap-2 font-medium <%= product.stock > 0 ? 'text-emerald-600' : 'text-red-600' %>">
+                                    <i class="bi bi-<%= product.stock > 0 ? 'check-circle-fill' : 'x-circle-fill' %>"></i>
+                                    <%= product.stock > 0 ? `${product.stock} Units In Stock` : 'Out of Stock' %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
