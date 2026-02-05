@@ -3,11 +3,11 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AuthModule } from './modules/auth/auth.module';
-import { DashboardModule } from './modules/dashboard/dashboard.module';
-import { CategoryModule } from './modules/category/category.module';
-import { ProductModule } from './modules/product/product.module';
-import { UsersModule } from './modules/users/users.module'; 
+import { AuthModule } from './models/auth/auth.module';
+import { DashboardModule } from './models/dashboard/dashboard.module';
+import { CategoryModule } from './models/category/category.module';
+import { ProductModule } from './models/product/product.module';
+import { UsersModule } from './models/users/users.module'; 
 import { SeedService } from './seed.service';
 
 @Module({
